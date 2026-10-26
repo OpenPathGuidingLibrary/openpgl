@@ -16,20 +16,23 @@ struct VonMisesFisherChiSquareComponentMerger
    public:
     typedef typename TVMMFactory::Distribution VMM;
     typedef typename TVMMFactory::SufficientStatistics SufficientStatistics;
-    typedef typename VonMisesFisherChiSquareComponentSplitter<TVMMFactory>::ComponentSplitStatistics ComponentSplitStatistics;
     // typedef std::integral_constant<size_t, (maxComponents + (VecSize -1)) / VecSize> NumVectors;
 
     float MergeNext(VMM &vmm) const;
 
     bool ThresholdedMergeNext(VMM &vmm, const float &mergeThreshold, float &mergeCost) const;
 
-    bool ThresholdedMergeNext(VMM &vmm, const float &mergeThreshold, float &mergeCost, SufficientStatistics &suffStats, ComponentSplitStatistics &splitStats) const;
+    template <class ComponentSplitStatistics>
+    bool ThresholdedMergeNext(VMM &vmm, const float mergeThreshold, const float splitThreshold, const bool considerSplitThreshold, float &mergeCost,
+                              SufficientStatistics &suffStats, ComponentSplitStatistics &splitStats) const;
 
     float CalculateMergeCost(const VMM &vmm, const size_t &idx0, const size_t &idx1) const;
 
     size_t PerformMerging(VMM &vmm, const float &mergeThreshold) const;
 
-    size_t PerformMerging(VMM &vmm, const float &mergeThreshold, SufficientStatistics &suffStats, ComponentSplitStatistics &splitStats) const;
+    template <class ComponentSplitStatistics>
+    size_t PerformMerging(VMM &vmm, const float mergeThreshold, const float splitThreshold, const bool considerSplitThreshold, SufficientStatistics &suffStats,
+                          ComponentSplitStatistics &splitStats) const;
 
    private:
     inline float _IntegratedProduct(const Vector3 &meanDirection0, const float &kappa0, const float &normalization0, const Vector3 &meanDirection1, const float &kappa1,
@@ -64,8 +67,9 @@ size_t VonMisesFisherChiSquareComponentMerger<TVMMFactory>::PerformMerging(VMM &
 }
 
 template <class TVMMFactory>
-size_t VonMisesFisherChiSquareComponentMerger<TVMMFactory>::PerformMerging(VMM &vmm, const float &mergeThreshold, SufficientStatistics &suffStats,
-                                                                           ComponentSplitStatistics &splitStats) const
+template <typename ComponentSplitStatistics>
+size_t VonMisesFisherChiSquareComponentMerger<TVMMFactory>::PerformMerging(VMM &vmm, const float mergeThreshold, const float splitThreshold, const bool considerSplitThreshold,
+                                                                           SufficientStatistics &suffStats, ComponentSplitStatistics &splitStats) const
 {
     bool stopMerging = false;
     size_t totalMergeCount = 0;
@@ -74,7 +78,7 @@ size_t VonMisesFisherChiSquareComponentMerger<TVMMFactory>::PerformMerging(VMM &
     {
         float mergeCost = 0.0f;
         stopMerging = true;
-        bool mergedComponents = ThresholdedMergeNext(vmm, mergeThreshold, mergeCost, suffStats, splitStats);
+        bool mergedComponents = ThresholdedMergeNext(vmm, mergeThreshold, splitThreshold, considerSplitThreshold, mergeCost, suffStats, splitStats);
 
         stopMerging = !mergedComponents;
         // std::cout << "merge: " << "\tmergedComponents: " << mergedComponents << "\tmergeCost: " << mergeCost << std::endl;
@@ -202,8 +206,9 @@ bool VonMisesFisherChiSquareComponentMerger<TVMMFactory>::ThresholdedMergeNext(V
 }
 
 template <class TVMMFactory>
-bool VonMisesFisherChiSquareComponentMerger<TVMMFactory>::ThresholdedMergeNext(VMM &vmm, const float &mergeThreshold, float &mergeCost, SufficientStatistics &suffStats,
-                                                                               ComponentSplitStatistics &splitStats) const
+template <typename ComponentSplitStatistics>
+bool VonMisesFisherChiSquareComponentMerger<TVMMFactory>::ThresholdedMergeNext(VMM &vmm, const float mergeThreshold, const float splitThreshold, const bool considerSplitThreshold,
+                                                                               float &mergeCost, SufficientStatistics &suffStats, ComponentSplitStatistics &splitStats) const
 {
     OPENPGL_ASSERT(splitStats.isValid());
     int K = vmm._numComponents;
@@ -219,7 +224,9 @@ bool VonMisesFisherChiSquareComponentMerger<TVMMFactory>::ThresholdedMergeNext(V
         {
             const div_t tmpJ = div(j, static_cast<int>(VMM::VectorSize));
             float mergeCost = CalculateMergeCost(vmm, i, j);
-            if (mergeCost < mergeThreshold && mergeCost < minMergeCost && splitStats.numSamples[tmpI.quot][tmpI.rem] > 0.0f && splitStats.numSamples[tmpJ.quot][tmpJ.rem] > 0.0f)
+            if (mergeCost < mergeThreshold && mergeCost < minMergeCost && splitStats.numSamples[tmpI.quot][tmpI.rem] > 0.0f && splitStats.numSamples[tmpJ.quot][tmpJ.rem] > 0.0f &&
+                (!considerSplitThreshold ||
+                 (considerSplitThreshold && (splitStats.chiSquareMCEstimates[tmpI.quot][tmpI.rem] + splitStats.chiSquareMCEstimates[tmpJ.quot][tmpJ.rem] < splitThreshold))))
             {
                 mergeCandidateI = i;
                 mergeCandidateJ = j;
