@@ -197,7 +197,7 @@ struct Field
 
             updateStep.reset();
             fitRegions(samples_, zeroValueSamples_);
-            m_timeLastUpdateDirectionalDistriubtionUpdate = updateStep.elapsed() * 1e-3f;
+            m_timeLastUpdateDirectionalDistributionUpdate = updateStep.elapsed() * 1e-3f;
             m_timeLastUpdate = updateAll.elapsed() * 1e-3f;
         }
         m_iteration++;
@@ -246,7 +246,7 @@ struct Field
             updateStep.reset();
             updateRegions(samples_, zeroValueSamples_);
 
-            m_timeLastUpdateDirectionalDistriubtionUpdate = updateStep.elapsed() * 1e-3f;
+            m_timeLastUpdateDirectionalDistributionUpdate = updateStep.elapsed() * 1e-3f;
             m_timeLastUpdate = updateAll.elapsed() * 1e-3f;
         }
         m_iteration++;
@@ -289,7 +289,7 @@ struct Field
         os.write(reinterpret_cast<const char *>(&m_timeLastUpdate), sizeof(m_timeLastUpdate));
         os.write(reinterpret_cast<const char *>(&m_timeLastUpdateCopySamples), sizeof(m_timeLastUpdateCopySamples));
         os.write(reinterpret_cast<const char *>(&m_timeLastUpdateSpatialStructureUpdate), sizeof(m_timeLastUpdateSpatialStructureUpdate));
-        os.write(reinterpret_cast<const char *>(&m_timeLastUpdateDirectionalDistriubtionUpdate), sizeof(m_timeLastUpdateDirectionalDistriubtionUpdate));
+        os.write(reinterpret_cast<const char *>(&m_timeLastUpdateDirectionalDistributionUpdate), sizeof(m_timeLastUpdateDirectionalDistributionUpdate));
 
         m_distributionFactorySettings.serialize(os);
         m_spatialSubdivBuilderSettings.serialize(os);
@@ -324,7 +324,7 @@ struct Field
         is.read(reinterpret_cast<char *>(&m_timeLastUpdate), sizeof(m_timeLastUpdate));
         is.read(reinterpret_cast<char *>(&m_timeLastUpdateCopySamples), sizeof(m_timeLastUpdateCopySamples));
         is.read(reinterpret_cast<char *>(&m_timeLastUpdateSpatialStructureUpdate), sizeof(m_timeLastUpdateSpatialStructureUpdate));
-        is.read(reinterpret_cast<char *>(&m_timeLastUpdateDirectionalDistriubtionUpdate), sizeof(m_timeLastUpdateDirectionalDistriubtionUpdate));
+        is.read(reinterpret_cast<char *>(&m_timeLastUpdateDirectionalDistributionUpdate), sizeof(m_timeLastUpdateDirectionalDistributionUpdate));
 
         m_distributionFactorySettings.deserialize(is);
         m_spatialSubdivBuilderSettings.deserialize(is);
@@ -721,7 +721,7 @@ struct Field
         stats->timeLastUpdate = m_timeLastUpdate;
         stats->timeLastUpdateCopySamples = m_timeLastUpdateCopySamples;
         stats->timeLastUpdateSpatialStructureUpdate = m_timeLastUpdateSpatialStructureUpdate;
-        stats->timeLastUpdateDirectionalDistriubtionUpdate = m_timeLastUpdateDirectionalDistriubtionUpdate;
+        stats->timeLastUpdateDirectionalDistributionUpdate = m_timeLastUpdateDirectionalDistributionUpdate;
 
         stats->spatialStructureStatistics = m_spatialSubdiv.getStatistics();
 
@@ -792,7 +792,7 @@ struct Field
     float m_timeLastUpdate{0.f};
     float m_timeLastUpdateCopySamples{0.f};
     float m_timeLastUpdateSpatialStructureUpdate{0.f};
-    float m_timeLastUpdateDirectionalDistriubtionUpdate{0.f};
+    float m_timeLastUpdateDirectionalDistributionUpdate{0.f};
 };
 
 }  // namespace openpgl
