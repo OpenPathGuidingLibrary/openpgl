@@ -22,7 +22,13 @@ struct FieldStatistics
 {
     FieldStatistics(PGLFieldStatistics fieldStatisticsHandle);
 
+    FieldStatistics(const FieldStatistics &other);
+
+    FieldStatistics(FieldStatistics &&other) noexcept;
+
     ~FieldStatistics();
+
+    FieldStatistics &operator=(FieldStatistics other) noexcept;
 
     /**
      * @brief Returns all statistics of the guiding Field as plain string.
@@ -58,11 +64,30 @@ OPENPGL_INLINE FieldStatistics::FieldStatistics(PGLFieldStatistics fieldStatisti
     m_fieldStatisticsHandle = fieldStatisticsHandle;
 }
 
+OPENPGL_INLINE FieldStatistics::FieldStatistics(const FieldStatistics &other)
+{
+    m_fieldStatisticsHandle = other.m_fieldStatisticsHandle ? pglCopyFieldStatistics(other.m_fieldStatisticsHandle) : nullptr;
+}
+
+OPENPGL_INLINE FieldStatistics::FieldStatistics(FieldStatistics &&other) noexcept
+{
+    m_fieldStatisticsHandle = other.m_fieldStatisticsHandle;
+    other.m_fieldStatisticsHandle = nullptr;
+}
+
 OPENPGL_INLINE FieldStatistics::~FieldStatistics()
 {
-    OPENPGL_ASSERT(m_fieldStatisticsHandle);
-    pglReleaseFieldStatistics(m_fieldStatisticsHandle);
+    if (m_fieldStatisticsHandle)
+    {
+        pglReleaseFieldStatistics(m_fieldStatisticsHandle);
+    }
     m_fieldStatisticsHandle = nullptr;
+}
+
+OPENPGL_INLINE FieldStatistics &FieldStatistics::operator=(FieldStatistics other) noexcept
+{
+    std::swap(m_fieldStatisticsHandle, other.m_fieldStatisticsHandle);
+    return *this;
 }
 
 OPENPGL_INLINE std::string FieldStatistics::ToString() const

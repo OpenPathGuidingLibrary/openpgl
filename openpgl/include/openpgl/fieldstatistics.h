@@ -18,6 +18,8 @@ typedef ManagedObject FieldStatistics;
 
     typedef FieldStatistics *PGLFieldStatistics;
 
+    OPENPGL_CORE_INTERFACE PGLFieldStatistics pglCopyFieldStatistics(PGLFieldStatistics fieldStatistics);
+
     OPENPGL_CORE_INTERFACE void pglReleaseFieldStatistics(PGLFieldStatistics fieldStatistics);
 
     OPENPGL_CORE_INTERFACE PGLString pglFieldStatisticsToString(PGLFieldStatistics fieldStatistics);
