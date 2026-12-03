@@ -33,7 +33,7 @@ struct FieldStatistics
 
     std::string headerCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << "FieldStatistics:" << separator;
         ss << "numCacheRegions" << separator;
@@ -47,7 +47,7 @@ struct FieldStatistics
         ss << "timeSpatialStructureUpdate(ms)" << separator;
         ss << "timeDirectionalDistriubtionUpdate(ms)" << separator;
 
-        ss << spatialStructureStatistics.headerCSVString();
+        ss << spatialStructureStatistics.headerCSVString() << separator;
         ss << directionalDistributionStatistics.headerCSVString();
 
         return ss.str();
@@ -55,7 +55,7 @@ struct FieldStatistics
 
     std::string toCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << " " << separator;
         ss << numCacheRegions << separator;
@@ -69,7 +69,7 @@ struct FieldStatistics
         ss << timeLastUpdateSpatialStructureUpdate << separator;
         ss << timeLastUpdateDirectionalDistributionUpdate << separator;
 
-        ss << spatialStructureStatistics.toCSVString();
+        ss << spatialStructureStatistics.toCSVString() << separator;
         ss << directionalDistributionStatistics.toCSVString();
 
         return ss.str();

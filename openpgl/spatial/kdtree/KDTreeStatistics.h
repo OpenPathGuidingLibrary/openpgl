@@ -22,7 +22,7 @@ struct KDTreeStatistics
 
     std::string headerCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << "KDTreeStatistics:" << separator;
         ss << "numberOfNodes" << separator;
@@ -30,13 +30,13 @@ struct KDTreeStatistics
         ss << "maxDepth" << separator;
         ss << "sizePerNode" << separator;
         ss << "sizeAllNodesUsed" << separator;
-        ss << "sizeAllNodesReserved" << separator;
+        ss << "sizeAllNodesReserved";
         return ss.str();
     }
 
     std::string toCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << " " << separator;
         ss << numberOfNodes << separator;
@@ -44,7 +44,7 @@ struct KDTreeStatistics
         ss << maxDepth << separator;
         ss << sizePerNode << separator;
         ss << sizeAllNodesUsed << separator;
-        ss << sizeAllNodesReserved << separator;
+        ss << sizeAllNodesReserved;
         return ss.str();
     }
 

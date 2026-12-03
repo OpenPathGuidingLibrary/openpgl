@@ -22,27 +22,27 @@ struct DirectionalDistributionStatistics
 
     std::string headerCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << "DirectionalDistributionStatistics:" << separator;
         ss << "sizePerDistribution" << separator;
         ss << "minNumberOfComponents" << separator;
         ss << "maxNumberOfComponents" << separator;
         ss << "averageNumberOfComponents" << separator;
-        ss << "secondMomentNumberOfComponents" << separator;
+        ss << "secondMomentNumberOfComponents";
         return ss.str();
     }
 
     std::string toCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << " " << separator;
         ss << sizePerDistribution << separator;
         ss << minNumberOfComponents << separator;
         ss << maxNumberOfComponents << separator;
         ss << averageNumberOfComponents << separator;
-        ss << secondMomentNumberOfComponents << separator;
+        ss << secondMomentNumberOfComponents;
         return ss.str();
     }
 
