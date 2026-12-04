@@ -2,6 +2,7 @@
 *#
 build*
 install*
+data*
 doxygen
 .vscode
 doc/tmp/*
