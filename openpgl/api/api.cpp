@@ -834,6 +834,12 @@ extern "C" OPENPGL_DLLEXPORT void pglFieldArgumentsSetDefaults(PGLFieldArguments
 // FieldStatistics ////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
+extern "C" OPENPGL_DLLEXPORT PGLFieldStatistics pglCopyFieldStatistics(PGLFieldStatistics fieldStatistics)
+{
+    auto *gFieldStatistics = (openpgl::FieldStatistics *)fieldStatistics;
+    return (PGLFieldStatistics) new openpgl::FieldStatistics(*gFieldStatistics);
+}
+
 extern "C" OPENPGL_DLLEXPORT void pglReleaseFieldStatistics(PGLFieldStatistics fieldStatistics)
 {
     auto *gFieldStatistics = (openpgl::FieldStatistics *)fieldStatistics;

@@ -26,14 +26,33 @@ struct FieldStatistics
     float timeLastUpdate{0.f};
     float timeLastUpdateCopySamples{0.f};
     float timeLastUpdateSpatialStructureUpdate{0.f};
-    float timeLastUpdateDirectionalDistriubtionUpdate{0.f};
+    float timeLastUpdateDirectionalDistributionUpdate{0.f};
 
     SpatialStatistics spatialStructureStatistics;
     DirectionalDistributionStatistics directionalDistributionStatistics;
 
+    FieldStatistics() = default;
+
+    FieldStatistics(const FieldStatistics &b)
+    {
+        numCacheRegions = b.numCacheRegions;
+        numCacheRegionsReserved = b.numCacheRegionsReserved;
+        sizePerCacheRegions = b.sizePerCacheRegions;
+        sizeAllCacheRegionsUsed = b.sizeAllCacheRegionsUsed;
+        sizeAllCacheRegionsReserved = b.sizeAllCacheRegionsReserved;
+
+        timeLastUpdate = b.timeLastUpdate;
+        timeLastUpdateCopySamples = b.timeLastUpdateCopySamples;
+        timeLastUpdateSpatialStructureUpdate = b.timeLastUpdateSpatialStructureUpdate;
+        timeLastUpdateDirectionalDistributionUpdate = b.timeLastUpdateDirectionalDistributionUpdate;
+
+        spatialStructureStatistics = b.spatialStructureStatistics;
+        directionalDistributionStatistics = b.directionalDistributionStatistics;
+    }
+
     std::string headerCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << "FieldStatistics:" << separator;
         ss << "numCacheRegions" << separator;
@@ -47,7 +66,7 @@ struct FieldStatistics
         ss << "timeSpatialStructureUpdate(ms)" << separator;
         ss << "timeDirectionalDistriubtionUpdate(ms)" << separator;
 
-        ss << spatialStructureStatistics.headerCSVString();
+        ss << spatialStructureStatistics.headerCSVString() << separator;
         ss << directionalDistributionStatistics.headerCSVString();
 
         return ss.str();
@@ -55,7 +74,7 @@ struct FieldStatistics
 
     std::string toCSVString() const
     {
-        const std::string separator = " , ";
+        const std::string separator = ", ";
         std::stringstream ss;
         ss << " " << separator;
         ss << numCacheRegions << separator;
@@ -67,9 +86,9 @@ struct FieldStatistics
         ss << timeLastUpdate << separator;
         ss << timeLastUpdateCopySamples << separator;
         ss << timeLastUpdateSpatialStructureUpdate << separator;
-        ss << timeLastUpdateDirectionalDistriubtionUpdate << separator;
+        ss << timeLastUpdateDirectionalDistributionUpdate << separator;
 
-        ss << spatialStructureStatistics.toCSVString();
+        ss << spatialStructureStatistics.toCSVString() << separator;
         ss << directionalDistributionStatistics.toCSVString();
 
         return ss.str();
@@ -89,7 +108,7 @@ struct FieldStatistics
         ss << tab << "timeUpdate = " << timeLastUpdate << " ms" << std::endl;
         ss << tab << "timeCopySamples = " << timeLastUpdateCopySamples << " ms" << std::endl;
         ss << tab << "timeSpatialStructureUpdate = " << timeLastUpdateSpatialStructureUpdate << " ms" << std::endl;
-        ss << tab << "timeDirectionalDistriubtionUpdate= " << timeLastUpdateDirectionalDistriubtionUpdate << " ms" << std::endl;
+        ss << tab << "timeDirectionalDistriubtionUpdate= " << timeLastUpdateDirectionalDistributionUpdate << " ms" << std::endl;
 
         ss << spatialStructureStatistics.toString();
         ss << directionalDistributionStatistics.toString();
