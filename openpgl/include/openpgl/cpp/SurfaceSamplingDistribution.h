@@ -91,7 +91,7 @@ struct SurfaceSamplingDistribution
     /**
      * @brief Returns the PDF for the incoming radiance distibution.
      * This PDF does not need to relate to the sampling PDF. It is used
-     * to estimate the normalized incoming radiance distriubtion (e.g., for RIS).
+     * to estimate the normalized incoming radiance distribution (e.g., for RIS).
      *
      * @param direction
      * @return float The PDF for incoming radiance distribution for @ref direction

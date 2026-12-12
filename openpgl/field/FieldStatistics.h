@@ -45,7 +45,7 @@ struct FieldStatistics
         ss << "timeUpdate(ms)" << separator;
         ss << "timeCopySamples(ms)" << separator;
         ss << "timeSpatialStructureUpdate(ms)" << separator;
-        ss << "timeDirectionalDistriubtionUpdate(ms)" << separator;
+        ss << "timeDirectionalDistributionUpdate(ms)" << separator;
 
         ss << spatialStructureStatistics.headerCSVString() << separator;
         ss << directionalDistributionStatistics.headerCSVString();
@@ -89,7 +89,7 @@ struct FieldStatistics
         ss << tab << "timeUpdate = " << timeLastUpdate << " ms" << std::endl;
         ss << tab << "timeCopySamples = " << timeLastUpdateCopySamples << " ms" << std::endl;
         ss << tab << "timeSpatialStructureUpdate = " << timeLastUpdateSpatialStructureUpdate << " ms" << std::endl;
-        ss << tab << "timeDirectionalDistriubtionUpdate= " << timeLastUpdateDirectionalDistributionUpdate << " ms" << std::endl;
+        ss << tab << "timeDirectionalDistributionUpdate= " << timeLastUpdateDirectionalDistributionUpdate << " ms" << std::endl;
 
         ss << spatialStructureStatistics.toString();
         ss << directionalDistributionStatistics.toString();
