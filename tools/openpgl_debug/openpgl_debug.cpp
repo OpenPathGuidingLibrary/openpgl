@@ -21,6 +21,7 @@ enum DebugType
     COMPARE_FIELDS,
     UPDATE_COMPARE_FIELDS,
     MERGE_SAMPLES,
+    TEST_STATS,
     NONE
 };
 
@@ -208,6 +209,18 @@ struct DebugParams
                     valid = false;
                 }
                 break;
+            case TEST_STATS:
+                if (field_file_name == "" || !file_exists(field_file_name))
+                {
+                    std::cout << "ERROR: Field file not set or does not exists: " << field_file_name << std::endl;
+                    valid = false;
+                }
+                if (device_type == PGL_DEVICE_TYPE_NONE)
+                {
+                    std::cout << "ERROR: Device type not set." << std::endl;
+                    valid = false;
+                }
+                break;
             case NONE:
                 valid = false;
                 break;
@@ -274,6 +287,10 @@ bool parseCommandLine(std::list<std::string> &args, DebugParams &debugParams)
                 else if (str_type == "mergeSamples")
                 {
                     debugParams.type = DebugType::MERGE_SAMPLES;
+                }
+                else if (str_type == "testStats")
+                {
+                    debugParams.type = DebugType::TEST_STATS;
                 }
                 else
                 {
@@ -710,6 +727,28 @@ void export_samples(DebugParams &debugParams)
     objFile.close();
 }
 
+void tests_stats(DebugParams &debugParams)
+{
+    openpgl::cpp::Device device(debugParams.device_type);
+    openpgl::cpp::Field field(&device, debugParams.field_file_name);
+    std::cout << "Test Stats:" << std::endl;
+    std::vector<openpgl::cpp::FieldStatistics> statsList;
+    for (int i = 0; i < 32; i++)
+    {
+        openpgl::cpp::FieldStatistics stats = field.GetSurfaceStatistics();
+        statsList.push_back(stats);
+    }
+
+    for (int i = 0; i < statsList.size(); i++)
+    {
+        if (i == 0) 
+        {
+            std::cout << statsList[i].HeaderCSVString() << std::endl;
+        }
+        std::cout << statsList[i].ToCSVString() << std::endl;
+    }
+}
+
 int main(int argc, char *argv[])
 {
     std::list<std::string> args(argv, argv + argc);
@@ -754,6 +793,9 @@ int main(int argc, char *argv[])
                 break;
             case MERGE_SAMPLES:
                 merge_samples(debugParams);
+                break;
+            case TEST_STATS:
+                tests_stats(debugParams);
                 break;
             default:
                 print_help();
