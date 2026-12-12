@@ -56,6 +56,10 @@ OPTION(OPENPGL_EF_IMAGE_SPACE_GUIDING_BUFFER "Enables experimental feature Image
 OPTION(OPENPGL_DIRECTION_COMPRESSION "Using 32-Bit compression to represent directions." OFF)
 OPTION(OPENPGL_RADIANCE_COMPRESSION "Using RGBE 32-Bit compression to represent radiance data (linear RGB)." OFF)
 
+
+set(OPENPGL_SANITIZER "" CACHE STRING "Enable a sanitizer build: address (ASan+LSan), leak, undefined, address;undefined")
+set_property(CACHE OPENPGL_SANITIZER PROPERTY STRINGS "" "address" "leak" "undefined" "address;undefined")
+
 if(COMPILER_SUPPORTS_ARM_NEON)
   option(OPENPGL_ISA_NEON "Build with support for NEON." ON)
   option(OPENPGL_ISA_NEON2X "Build with support for NEON double pumped." ON)
@@ -102,6 +106,17 @@ if(WIN32)
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} /Qoption,link,/DEPENDENTLOADFLAG:0x2000")
   endif()
 endif(WIN32)
+
+## ASAN Sanatizer
+if(OPENPGL_SANITIZER)
+  if(MSVC)
+    message(FATAL_ERROR "OPENPGL_SANITIZER is only supported with GCC/Clang.")
+  endif()
+  string(REPLACE ";" "," _san "${OPENPGL_SANITIZER}")
+  add_compile_options(-fsanitize=${_san} -fno-omit-frame-pointer -g)
+  add_link_options(-fsanitize=${_san})
+  message(STATUS "Sanitizer build: ${_san}")
+endif()
 
 ## Build library and  ##
 add_subdirectory(openpgl)

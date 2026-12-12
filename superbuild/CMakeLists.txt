@@ -223,6 +223,13 @@ if (NOT BUILD_DEPENDENCIES_ONLY)
     )
   endif()
 
+  if(OPENPGL_SANITIZER)
+    string(REPLACE ";" "|" _san_arg "${OPENPGL_SANITIZER}")
+    set(OPENPGL_ARGS ${OPENPGL_ARGS}
+      -DOPENPGL_SANITIZER=${_san_arg}
+    )
+  endif()
+
   if(BUILD_STATIC)
     set(OPENPGL_ARGS ${OPENPGL_ARGS}
       -DOPENPGL_BUILD_STATIC=${BUILD_STATIC}
